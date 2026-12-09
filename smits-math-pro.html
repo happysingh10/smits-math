@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<title>Smit's Math — The Accountant Master</title>
+<style>
+:root{--bg:#080d18;--panel:#111b2d;--panel2:#17243a;--line:#ffffff19;--text:#f5f7fb;--muted:#9eacc2;--gold:#f3c66d;--cyan:#68dedc;--green:#70e0a2;--red:#ff7186}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;place-items:center}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#app{width:min(100%,1050px);height:min(100dvh,900px);min-height:0;position:relative;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% -10%,#243a59 0%,#121e31 40%,#080d18 85%);border:1px solid #ffffff18;border-radius:26px;box-shadow:0 25px 90px #0009}
+#app:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#b5c9e00b 1px,transparent 1px),linear-gradient(90deg,#b5c9e00b 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(#000,transparent 90%)}
+header{z-index:2;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);background:#09111e66}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}.brand-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#ffe5a3,#dca447);color:#172033;font-weight:1000;font-size:20px;box-shadow:0 5px 22px #f3c66d30}.brand-name{font-size:13px;font-weight:950;letter-spacing:.14em}.brand-tag{font-size:9px;color:#aab8cb;letter-spacing:.19em;margin-top:3px}
+.stats{display:flex;gap:8px}.stat{padding:8px 12px;border:1px solid var(--line);background:#ffffff09;border-radius:12px;font-size:10px;letter-spacing:.12em;color:var(--muted);white-space:nowrap}.stat b{color:var(--gold);font-size:14px;margin-left:4px}
+main{position:relative;z-index:1;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:22px clamp(14px,4vw,40px)}
+.watermark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center;user-select:none;opacity:.075;font-size:clamp(28px,6.5vw,76px);font-weight:1000;letter-spacing:.1em;line-height:1.18;transform:rotate(-12deg);padding:20px;color:#eaf2ff}
+.view{width:min(100%,690px);position:relative}.hidden{display:none!important}
+.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:.28em;font-weight:900;text-transform:uppercase}
+.hero{text-align:center}.hero h1{font-size:clamp(48px,10vw,88px);line-height:.92;letter-spacing:-.075em;margin:17px 0 13px;font-weight:1000}.hero h1 span{color:var(--gold)}.lead{max-width:510px;margin:0 auto;color:#aebbd0;font-size:clamp(13px,2vw,16px);line-height:1.65}
+.panel{margin:27px auto 0;max-width:460px;padding:22px;border-radius:22px;border:1px solid #ffffff20;background:linear-gradient(145deg,#ffffff13,#ffffff06);box-shadow:0 20px 60px #0005;backdrop-filter:blur(12px);text-align:left}
+.panel-title{font-size:12px;font-weight:900;letter-spacing:.12em}.panel-copy{color:var(--muted);font-size:12px;line-height:1.6;margin:8px 0 18px}
+.primary{width:100%;border:0;border-radius:14px;padding:15px 18px;background:linear-gradient(110deg,#ffe09a,#e5ad51);color:#182033;font-weight:950;letter-spacing:.1em;box-shadow:0 9px 25px #e8b9582c;transition:transform .16s,filter .16s}.primary:active{transform:scale(.985);filter:brightness(1.08)}
+.secondary{border:1px solid #ffffff25;background:#ffffff0a;color:#e7edf6;border-radius:12px;padding:11px 15px;font-weight:750}
+.mini-note{text-align:center;color:#71819a;font-size:10px;margin-top:12px}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.level-text{font-size:11px;letter-spacing:.16em;font-weight:850;color:#bdc9d9}.level-text strong{color:var(--gold);font-size:18px;margin-left:5px;letter-spacing:0}.round-pill{font-size:10px;color:#b6c4d7;border:1px solid var(--line);border-radius:99px;padding:7px 11px}
+.level-progress{height:5px;border-radius:99px;background:#ffffff17;overflow:hidden;margin-bottom:20px}.level-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .35s}
+.timer-line{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:850;letter-spacing:.16em;color:#aebbd0;margin-bottom:8px}.timer-line b{font-size:16px;letter-spacing:0;color:var(--gold);font-variant-numeric:tabular-nums}.timer-track{height:7px;background:#ffffff16;border-radius:99px;overflow:hidden}.timer-fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .1s linear}
+.question-box{margin-top:22px;padding:clamp(22px,5vw,36px) 18px;border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(145deg,#1c2d46eF,#111b2deF);box-shadow:0 20px 55px #0005;text-align:center;backdrop-filter:blur(10px)}
+.q-kicker{font-size:10px;color:var(--cyan);font-weight:900;letter-spacing:.24em}.question{font-size:clamp(48px,10vw,82px);font-weight:1000;letter-spacing:-.07em;margin:11px 0 4px;font-variant-numeric:tabular-nums}.q-help{font-size:11px;color:#9eacc2}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px}.answer{min-height:66px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#ffffff12,#ffffff07);color:#f6f8fc;font-size:clamp(21px,4vw,27px);font-weight:900;box-shadow:0 8px 20px #0002;transition:transform .13s,border-color .13s,background .13s}.answer:hover{border-color:#68dedc99;background:#68dedc13}.answer:active{transform:scale(.975)}.answer:disabled{opacity:.65;cursor:default}
+.game-foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;color:#71819a;font-size:10px}.streak{color:var(--gold);font-weight:800}
+.overlay{position:absolute;z-index:6;inset:0;display:none;place-items:center;padding:18px;background:#050a13d9;backdrop-filter:blur(15px);text-align:center}.overlay.show{display:grid}
+.result{width:min(100%,470px);padding:28px 23px;border-radius:26px;border:1px solid #ffffff25;background:linear-gradient(145deg,#1d2d45,#101827);box-shadow:0 30px 80px #000b;animation:rise .28s ease-out}.result.fail .result-icon{background:#ff71851a;border-color:#ff718566}.result-icon{width:66px;height:66px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;font-size:30px;color:var(--green);background:#70e0a21a;border:1px solid #70e0a255}.result.fail .result-icon{color:var(--red)}
+@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.result-kicker{font-size:10px;letter-spacing:.25em;color:var(--cyan);font-weight:950}.result.fail .result-kicker{color:var(--red)}.result h2{font-size:clamp(27px,7vw,42px);line-height:1.05;letter-spacing:-.05em;margin:12px 0}.result p{font-size:13px;line-height:1.6;color:#aebbd0;margin:0 auto 20px;max-width:340px}.result.fail .primary{background:linear-gradient(110deg,#ffa0ae,#ef6179);color:#270c14}
+footer{position:relative;z-index:2;padding:9px 16px calc(9px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid #ffffff0e;color:#667791;font-size:9px;letter-spacing:.12em}
+@media(max-width:600px){#app{width:100%;height:100dvh;border:0;border-radius:0}header{padding:12px 13px}.brand-icon{width:34px;height:34px}.brand-name{font-size:11px}.brand-tag{font-size:8px}.stat{padding:7px 8px;font-size:9px}.stat b{font-size:12px}main{padding:15px 14px}.question-box{margin-top:17px;padding:23px 14px}.answers{gap:9px}.answer{min-height:64px}.game-foot{font-size:9px}}
+@media(max-height:690px){header{padding-top:9px;padding-bottom:9px}main{padding-top:10px;padding-bottom:10px}.question-box{margin-top:12px;padding:14px}.question{margin:6px 0}.answers{margin-top:9px}.answer{min-height:53px}.game-foot{margin-top:8px}.panel{margin-top:16px;padding:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="brand"><div class="brand-icon">Σ</div><div><div class="brand-name">SMIT'S MATH</div><div class="brand-tag">THE ACCOUNTANT MASTER</div></div></div>
+ <div class="stats"><div class="stat">LEVEL <b id="headLevel">01</b></div><div class="stat">SCORE <b id="headScore">0</b></div></div>
+</header>
+<main>
+ <div class="watermark">SMIT SALUNKE<br>THE ACCOUNTANT MASTER</div>
+ <section class="view hero" id="home">
+  <div class="eyebrow">THE ACCOUNTANT MASTER CHALLENGE</div>
+  <h1>SMIT'S <span>MATH</span></h1>
+  <p class="lead">A sharper mind wins. Solve each challenge before the clock runs out, build your streak and climb the levels.</p>
+  <div class="panel"><div class="panel-title">READY TO TAKE THE CHALLENGE?</div><p class="panel-copy">Choose the right answer to advance. Every level introduces tougher calculations and a tighter timer. Can you earn Smit's respect?</p><button class="primary" id="start">START CHALLENGE&nbsp; →</button><div class="mini-note">5 questions per level · 4 answer choices · Timed rounds</div></div>
+ </section>
+ <section class="view hidden" id="play">
+  <div class="game-top"><div class="level-text">CURRENT LEVEL <strong id="level">01</strong></div><div class="round-pill">QUESTION <b id="round">1</b> / 5</div></div>
+  <div class="level-progress"><i id="progress"></i></div>
+  <div class="timer-line"><span>TIME TO ANSWER</span><b id="timerText">15.0s</b></div>
+  <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+  <div class="question-box"><div class="q-kicker">SOLVE THE EQUATION</div><div class="question" id="question">2 + 2</div><div class="q-help">Tap one answer to lock it in</div></div>
+  <div class="answers" id="answers"></div>
+  <div class="game-foot"><span>ONE ANSWER. ONE CHANCE.</span><span class="streak" id="streak">STREAK × 0</span></div>
+ </section>
+ <div class="overlay" id="overlay"><div class="result" id="result"><div class="result-icon" id="resultIcon">★</div><div class="result-kicker" id="resultKicker">CORRECT ANSWER</div><h2 id="resultTitle">SMIT SALUNKE IS PROUD!</h2><p id="resultText">Brilliant work. The next challenge awaits.</p><button class="primary" id="next">NEXT QUESTION&nbsp; →</button></div></div>
+</main>
+<footer>SMIT SALUNKE · THE ACCOUNTANT MASTER</footer>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const TOTAL=5;
+let level=1,round=1,score=0,streak=0,seconds=15,remaining=15,clock=null,locked=false,currentAnswer=0,questionStart=0;
+const levelSeconds=()=>Math.max(6,15-Math.floor((level-1)*.65));
+const r=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+function makeQ(L){
+ let a,b,op,ans;
+ if(L===1){op=Math.random()<.5?'+':'−';a=r(1,15);b=r(1,15);if(op==='−'&&b>a)[a,b]=[b,a];ans=op==='+'?a+b:a-b}
+ else if(L===2){op=Math.random()<.5?'+':'−';a=r(10,60);b=r(5,40);if(op==='−'&&b>a)[a,b]=[b,a];ans=op==='+'?a+b:a-b}
+ else if(L<=4){op=Math.random()<.65?'×':'÷';if(op==='×'){a=r(2,12+L);b=r(2,12);ans=a*b}else{b=r(2,12);ans=r(2,12);a=b*ans}}
+ else if(L<=6){let k=r(0,2);if(k===0){a=r(30,180);b=r(10,90);op='+';ans=a+b}else if(k===1){a=r(100,350);b=r(10,a);op='−';ans=a-b}else{a=r(5,18);b=r(5,18);op='×';ans=a*b}}
+ else {let k=r(0,3);if(k===0){a=r(12,45);b=r(4,19);op='×';ans=a*b}else if(k===1){b=r(4,20);ans=r(5,35);a=b*ans;op='÷'}else if(k===2){a=r(100,999);b=r(100,999);op='+';ans=a+b}else{a=r(300,1200);b=r(50,a-1);op='−';ans=a-b}}
+ return {label:`${a} ${op} ${b}`,answer:ans};
+}
+function choices(correct){let s=new Set([correct]);let tries=0;while(s.size<4&&tries++<150){let d=r(1,Math.max(5,Math.ceil(Math.abs(correct)*.18)));let n=correct+(Math.random()<.5?-d:d);if(n>=0&&n!==correct)s.add(n)}while(s.size<4)s.add(correct+s.size+r(2,8));return [...s].sort(()=>Math.random()-.5)}
+function update(){ $('headLevel').textContent=String(level).padStart(2,'0');$('headScore').textContent=score;$('level').textContent=String(level).padStart(2,'0');$('round').textContent=round;$('progress').style.width=((round-1)/TOTAL*100)+'%';$('streak').textContent='STREAK × '+streak}
+function start(){level=1;round=1;score=0;streak=0;$('home').classList.add('hidden');$('play').classList.remove('hidden');load()}
+function load(){
+ locked=false;clearInterval(clock);seconds=levelSeconds();remaining=seconds;
+ const q=makeQ(level);currentAnswer=q.answer;$('question').textContent=q.label;$('timerText').textContent=remaining.toFixed(1)+'s';$('timerFill').style.width='100%';update();
+ const box=$('answers');box.innerHTML='';
+ choices(q.answer).forEach(v=>{const b=document.createElement('button');b.className='answer';b.textContent=v;b.addEventListener('click',()=>answer(v,b));box.appendChild(b)});
+ questionStart=performance.now();clock=setInterval(()=>{remaining=Math.max(0,seconds-(performance.now()-questionStart)/1000);$('timerText').textContent=remaining.toFixed(1)+'s';$('timerFill').style.width=(remaining/seconds*100)+'%';if(remaining<=0)finish(false,true)},50);
+}
+function answer(v,button){if(locked)return;locked=true;clearInterval(clock);document.querySelectorAll('.answer').forEach(b=>b.disabled=true);if(v===currentAnswer){streak++;score+=10+Math.floor(remaining);finish(true,false)}else{button.style.borderColor='var(--red)';button.style.background='#ff718522';streak=0;finish(false,false)}}
+function finish(ok,timeout){
+ locked=true;clearInterval(clock);$('overlay').classList.add('show');const card=$('result');card.classList.toggle('fail',!ok);$('resultIcon').textContent=ok?'✦':'×';$('resultKicker').textContent=ok?'CORRECT ANSWER':timeout?'TIME EXPIRED':'INCORRECT ANSWER';$('resultTitle').textContent=ok?'SMIT SALUNKE IS PROUD!':'SMIT SALUNKE DEFEATED YOU';$('resultText').textContent=ok?`Excellent calculation! You earned points and your streak is now ${streak}. Keep going.`:timeout?`The timer ran out. The correct answer was ${currentAnswer}. The Accountant Master wins this round.`:`The correct answer was ${currentAnswer}. Reset, sharpen your focus and challenge the Accountant Master again.`;$('next').textContent=ok?(round===TOTAL?'COMPLETE LEVEL →':'NEXT QUESTION →'):'TRY AGAIN ↻'}
+function advance(){$('overlay').classList.remove('show');if($('result').classList.contains('fail')){level=1;round=1;score=0;streak=0}else{round++;if(round>TOTAL){level++;round=1}}update();load()}
+$('start').addEventListener('click',start);$('next').addEventListener('click',advance);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&clock){clearInterval(clock);clock=null}});
+})();
+</script>
+</body>
+</html>
